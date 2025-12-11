@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Grafik Suhu & Kelembaban</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h2>Grafik Terakhir</h2>
+<canvas id="chartTemp" width="800" height="250"></canvas>
+<canvas id="chartHum" width="800" height="250"></canvas>
+
+<script>
+async function fetchData(url){
+  const r = await fetch(url);
+  return await r.json();
+}
+
+async function draw(){
+  const dataT = await fetchData('getdata.php?limit=50');
+  const dataH = await fetchData('getdata2.php?limit=50');
+
+  const labels = dataT.map(x => x.waktu);
+  const temps = dataT.map(x => parseFloat(x.suhu));
+  const hums = dataH.map(x => parseFloat(x.kelembaban));
+
+  const ctx1 = document.getElementById('chartTemp').getContext('2d');
+  new Chart(ctx1, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ label: 'Suhu (°C)', data: temps, fill:false }]
+    },
+    options: { responsive:true }
+  });
+
+  const ctx2 = document.getElementById('chartHum').getContext('2d');
+  new Chart(ctx2, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ label: 'Kelembaban (%)', data: hums, fill:false }]
+    },
+    options: { responsive:true }
+  });
+}
+
+draw();
+</script>
+</body>
+</html>

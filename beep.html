@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Beep Test</title></head>
+<body>
+<h2>Test Beep</h2>
+<button onclick="b(1)">Beep 1x</button>
+<button onclick="b(2)">Beep 2x</button>
+<button onclick="b(3)">Beep 3x</button>
+
+<script>
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function beepOnce(d){
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.frequency.value = 1000;
+  g.gain.value = 0.1;
+  o.start();
+  setTimeout(()=>o.stop(), d);
+}
+function b(n){
+  let t=0;
+  for(let i=0;i<n;i++){
+    setTimeout(()=>beepOnce(200), t);
+    t += 350;
+  }
+}
+</script>
+</body>
+</html>
